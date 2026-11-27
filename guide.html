@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="meadow">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide · LifeQuest</title>
+  <meta name="description" content="How to play LifeQuest, XP rules, and the team behind it.">
+  <meta name="theme-color" content="#2f7a1f">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* apply the saved world theme before first paint (avoids a flash) */
+    try { var s = JSON.parse(localStorage.getItem("lifequest.save.v1")); if (s && s.settings) document.documentElement.setAttribute("data-theme", s.settings.theme); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container">
+        <a class="logo" href="index.html" aria-label="LifeQuest home">
+          <img src="assets/img/logo-block.png" alt="" width="40" height="42">
+          <span>Life<b>Quest</b></span>
+        </a>
+        <button class="btn btn-sm nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav class="main-nav" id="main-nav" aria-label="Main">
+          <ul>
+          <li><a href="index.html" data-page="index"><span data-icon="grass" data-size="18"></span>Dashboard</a></li>
+          <li><a href="quests.html" data-page="quests"><span data-icon="scroll" data-size="18"></span>Quests</a></li>
+          <li><a href="character.html" data-page="character"><span data-icon="shirt" data-size="18"></span>Wardrobe</a></li>
+          <li><a href="achievements.html" data-page="achievements"><span data-icon="trophy" data-size="18"></span>Achievements</a></li>
+          <li><a href="progress.html" data-page="progress"><span data-icon="chart" data-size="18"></span>Progress</a></li>
+          <li><a href="settings.html" data-page="settings"><span data-icon="gear" data-size="18"></span>Settings</a></li>
+          <li><a href="guide.html" data-page="guide"><span data-icon="question" data-size="18"></span>Guide</a></li>
+          </ul>
+        </nav>
+        <div class="hud" aria-label="Player status">
+          <a href="character.html" title="Open wardrobe"><canvas class="hud-avatar" id="hud-avatar" width="8" height="8" aria-label="Your character"></canvas></a>
+          <div class="hud-info">
+            <div class="hud-row"><span id="hud-name">Adventurer</span><span>LV <span class="hud-lv" id="hud-level">1</span></span></div>
+            <div class="xpbar" id="hud-xp" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="xpbar-fill" id="hud-xp-fill"></div></div>
+            <div class="hud-row"><span class="xpbar-text" id="hud-xp-text">0 / 70 XP</span><span class="hud-streak" title="Day streak"><span data-icon="fire" data-size="14"></span><span id="hud-streak">0</span></span></div>
+          </div>
+          <button class="hud-btn" id="btn-sound" type="button" aria-label="Toggle sound effects"></button>
+          <button class="hud-btn" id="btn-music" type="button" aria-label="Toggle music"></button>
+        </div>
+      </div>
+    </div>
+    <div class="ground-strip" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="container page-head">
+      <h1 class="mc-text"><span data-icon="question" data-size="40"></span>Guide</h1>
+      <p>New here? This is everything you need to know to start levelling up your real life.</p>
+    </section>
+
+    <div class="container section stack">
+      <div class="grid-2">
+        <section class="panel reveal" aria-labelledby="how-title">
+          <h2 id="how-title"><span data-icon="book" data-size="26"></span> How to play</h2>
+          <ol class="steps">
+            <li><div><strong>Craft a quest</strong>Add a task on the Quests page. Give it a category, a difficulty tier and, if you like, a time to do it by.</div></li>
+            <li><div><strong>Beat the clock</strong>Finish before the deadline for full XP. Every hour late costs 10% of the quest's XP.</div></li>
+            <li><div><strong>Complete it</strong>Hit the check button when you're done. XP orbs fly into your bar.</div></li>
+            <li><div><strong>Level up</strong>Fill the XP bar to gain a level. Each level needs a bit more XP than the last.</div></li>
+            <li><div><strong>Unlock loot</strong>New levels and achievements unlock hair styles, outfits, armor, capes, tools and worlds.</div></li>
+            <li><div><strong>Dress up</strong>Pick a male or female hero in the Wardrobe, equip what you've earned and spin them around.</div></li>
+            <li><div><strong>Adopt a pet</strong>Rare companions join you at high levels: Pixel Pup (12), Cube Cat (15), Ember Fox (18) and Baby Dragon (20).</div></li>
+          </ol>
+        </section>
+        <section class="panel reveal" aria-labelledby="vid-title">
+          <h2 id="vid-title"><span data-icon="star" data-size="26"></span> See it in action</h2>
+          <figure>
+            <video class="media-frame" controls muted loop playsinline preload="metadata" poster="assets/img/demo-poster.png">
+              <source src="assets/video/demo.webm" type="video/webm">
+              Your browser does not support HTML5 video.
+            </video>
+            <figcaption>A quick tour: a character trying on unlocked gear in the Wardrobe.</figcaption>
+          </figure>
+        </section>
+      </div>
+      <div class="grid-2">
+        <section class="panel reveal" aria-labelledby="xp-title">
+          <h2 id="xp-title"><span data-icon="orb" data-size="26"></span> XP rules</h2>
+          <div class="table-scroll">
+            <table class="data">
+              <caption>XP per completed quest</caption>
+              <thead><tr><th scope="col">Tier</th><th scope="col">Difficulty</th><th scope="col">Reward</th></tr></thead>
+              <tbody><tr><td>Wooden</td><td>Easy</td><td>10 XP</td></tr><tr><td>Stone</td><td>Medium</td><td>25 XP</td></tr><tr><td>Iron</td><td>Hard</td><td>50 XP</td></tr><tr><td>Diamond</td><td>Epic</td><td>100 XP</td></tr><tr><td>Daily quest</td><td>Any</td><td>Tier XP + 10 bonus</td></tr><tr><td>Late quest</td><td>Any</td><td>−10% per hour late (min 30%)</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-scroll" style="margin-top:18px">
+            <table class="data">
+              <caption>XP needed for the next level (40 + 30 × level)</caption>
+              <thead><tr><th scope="col">Level</th><th scope="col">XP to next</th><th scope="col">Total XP</th></tr></thead>
+              <tbody id="level-table"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel reveal" aria-labelledby="ost-title">
+          <h2 id="ost-title"><span data-icon="music" data-size="26"></span> Soundtrack</h2>
+          <p class="muted">An original calm, looping tune composed for LifeQuest. Turn it on in the top bar to keep it playing while you work.</p>
+          <audio controls preload="none" loop>
+            <source src="assets/audio/ambient.mp3" type="audio/mpeg">
+            Your browser does not support HTML5 audio.
+          </audio>
+          <figure style="margin-top:22px;text-align:center">
+            <img src="assets/img/logo-block.png" alt="LifeQuest logo: a pixel grass block" width="160" height="170" class="pixel" style="width:160px;height:auto">
+            <figcaption>The LifeQuest block — every texture on this site is pixel art made for the project.</figcaption>
+          </figure>
+        </section>
+      </div>
+      <section class="panel reveal" aria-labelledby="faq-title">
+        <h2 id="faq-title"><span data-icon="question" data-size="26"></span> FAQ</h2>
+        <details><summary>Where is my progress saved?</summary><p>In your browser's localStorage. It stays after a refresh, but it is only on this device. Use Settings → Export save to back it up.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. LifeQuest runs fully in the browser with no server, login or database.</p></details>
+        <details><summary>How do I unlock the crown and rare capes?</summary><p>They are achievement rewards. Open the Achievements page to see which badge unlocks which item.</p></details>
+        <details><summary>What happens if I finish a quest late?</summary><p>You still get XP, just less. You lose 10% for every started hour after the deadline, down to a minimum of 30% of the quest's XP. Quests without a date or time are never late.</p></details>
+        <details><summary>How do I get a pet?</summary><p>Pets are the rarest rewards. The first one unlocks at level 12. Equip it in the Wardrobe under the Pet tab.</p></details>
+        <details><summary>What is a streak?</summary><p>The number of days in a row on which you completed at least one quest. Miss a whole day and it resets.</p></details>
+      </section>
+      <section class="panel reveal" aria-labelledby="team-title">
+        <h2 id="team-title"><span data-icon="heart" data-size="26"></span> The team</h2>
+        <div class="table-scroll">
+          <table class="data">
+            <caption>Web Programming (1501341) · Instructor: Imad Afyouni · Fall 2026–2027</caption>
+            <thead><tr><th scope="col">Contributor</th><th scope="col">Student ID</th></tr></thead>
+            <tbody>
+              <tr><td>Ammar Alyammahi</td><td>U21200656</td></tr>
+              <tr><td>Mohammed Safwan</td><td>U22105989</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> LifeQuest · Web Programming project, University of Sharjah</p>
+      <p class="credits">Made by <b>Ammar Alyammahi</b> &amp; <b>Mohammed Safwan</b></p>
+      <p><small>Fan-made voxel style. Not affiliated with any game studio.</small></p>
+    </div>
+  </footer>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Sound effects & soundtrack (original, generated for this project) -->
+  <audio id="sfx-click" src="assets/audio/click.mp3" preload="auto"></audio>
+  <audio id="sfx-xp" src="assets/audio/xp.mp3" preload="auto"></audio>
+  <audio id="sfx-levelup" src="assets/audio/levelup.mp3" preload="auto"></audio>
+  <audio id="sfx-achievement" src="assets/audio/achievement.mp3" preload="auto"></audio>
+  <audio id="sfx-unlock" src="assets/audio/unlock.mp3" preload="auto"></audio>
+  <audio id="sfx-error" src="assets/audio/error.mp3" preload="auto"></audio>
+  <audio id="sfx-delete" src="assets/audio/delete.mp3" preload="auto"></audio>
+  <audio id="sfx-ambient" src="assets/audio/ambient.mp3" preload="none" loop></audio>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/guide.js"></script>
+</body>
+</html>

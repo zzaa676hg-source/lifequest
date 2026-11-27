@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="meadow">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievements · LifeQuest</title>
+  <meta name="description" content="Badges you can unlock in LifeQuest.">
+  <meta name="theme-color" content="#2f7a1f">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* apply the saved world theme before first paint (avoids a flash) */
+    try { var s = JSON.parse(localStorage.getItem("lifequest.save.v1")); if (s && s.settings) document.documentElement.setAttribute("data-theme", s.settings.theme); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container">
+        <a class="logo" href="index.html" aria-label="LifeQuest home">
+          <img src="assets/img/logo-block.png" alt="" width="40" height="42">
+          <span>Life<b>Quest</b></span>
+        </a>
+        <button class="btn btn-sm nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav class="main-nav" id="main-nav" aria-label="Main">
+          <ul>
+          <li><a href="index.html" data-page="index"><span data-icon="grass" data-size="18"></span>Dashboard</a></li>
+          <li><a href="quests.html" data-page="quests"><span data-icon="scroll" data-size="18"></span>Quests</a></li>
+          <li><a href="character.html" data-page="character"><span data-icon="shirt" data-size="18"></span>Wardrobe</a></li>
+          <li><a href="achievements.html" data-page="achievements"><span data-icon="trophy" data-size="18"></span>Achievements</a></li>
+          <li><a href="progress.html" data-page="progress"><span data-icon="chart" data-size="18"></span>Progress</a></li>
+          <li><a href="settings.html" data-page="settings"><span data-icon="gear" data-size="18"></span>Settings</a></li>
+          <li><a href="guide.html" data-page="guide"><span data-icon="question" data-size="18"></span>Guide</a></li>
+          </ul>
+        </nav>
+        <div class="hud" aria-label="Player status">
+          <a href="character.html" title="Open wardrobe"><canvas class="hud-avatar" id="hud-avatar" width="8" height="8" aria-label="Your character"></canvas></a>
+          <div class="hud-info">
+            <div class="hud-row"><span id="hud-name">Adventurer</span><span>LV <span class="hud-lv" id="hud-level">1</span></span></div>
+            <div class="xpbar" id="hud-xp" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="xpbar-fill" id="hud-xp-fill"></div></div>
+            <div class="hud-row"><span class="xpbar-text" id="hud-xp-text">0 / 70 XP</span><span class="hud-streak" title="Day streak"><span data-icon="fire" data-size="14"></span><span id="hud-streak">0</span></span></div>
+          </div>
+          <button class="hud-btn" id="btn-sound" type="button" aria-label="Toggle sound effects"></button>
+          <button class="hud-btn" id="btn-music" type="button" aria-label="Toggle music"></button>
+        </div>
+      </div>
+    </div>
+    <div class="ground-strip" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="container page-head">
+      <h1 class="mc-text"><span data-icon="trophy" data-size="40"></span>Achievements</h1>
+      <p>Hit milestones to earn badges. Some achievements also unlock rare gear you can't get any other way.</p>
+    </section>
+
+    <div class="container section stack">
+      <section class="panel reveal" aria-labelledby="ach-sum">
+        <div class="panel-head">
+          <h2 id="ach-sum"><span data-icon="star" data-size="26"></span> <span id="ach-count">0 / 0</span> unlocked</h2>
+          <div class="seg" role="group" aria-label="Filter achievements">
+            <button type="button" data-af="all" aria-pressed="true">All</button>
+            <button type="button" data-af="unlocked" aria-pressed="false">Unlocked</button>
+            <button type="button" data-af="locked" aria-pressed="false">Locked</button>
+          </div>
+        </div>
+        <div class="xpbar big" role="progressbar" aria-label="Achievement progress"><div class="xpbar-fill" id="ach-bar"></div></div>
+      </section>
+      <section class="ach-grid" id="ach-grid" aria-label="Achievement list"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> LifeQuest · Web Programming project, University of Sharjah</p>
+      <p class="credits">Made by <b>Ammar Alyammahi</b> &amp; <b>Mohammed Safwan</b></p>
+      <p><small>Fan-made voxel style. Not affiliated with any game studio.</small></p>
+    </div>
+  </footer>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Sound effects & soundtrack (original, generated for this project) -->
+  <audio id="sfx-click" src="assets/audio/click.mp3" preload="auto"></audio>
+  <audio id="sfx-xp" src="assets/audio/xp.mp3" preload="auto"></audio>
+  <audio id="sfx-levelup" src="assets/audio/levelup.mp3" preload="auto"></audio>
+  <audio id="sfx-achievement" src="assets/audio/achievement.mp3" preload="auto"></audio>
+  <audio id="sfx-unlock" src="assets/audio/unlock.mp3" preload="auto"></audio>
+  <audio id="sfx-error" src="assets/audio/error.mp3" preload="auto"></audio>
+  <audio id="sfx-delete" src="assets/audio/delete.mp3" preload="auto"></audio>
+  <audio id="sfx-ambient" src="assets/audio/ambient.mp3" preload="none" loop></audio>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/achievements.js"></script>
+</body>
+</html>

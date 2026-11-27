@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="meadow">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Quests · LifeQuest</title>
+  <meta name="description" content="Add, complete and manage your quests.">
+  <meta name="theme-color" content="#2f7a1f">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* apply the saved world theme before first paint (avoids a flash) */
+    try { var s = JSON.parse(localStorage.getItem("lifequest.save.v1")); if (s && s.settings) document.documentElement.setAttribute("data-theme", s.settings.theme); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container">
+        <a class="logo" href="index.html" aria-label="LifeQuest home">
+          <img src="assets/img/logo-block.png" alt="" width="40" height="42">
+          <span>Life<b>Quest</b></span>
+        </a>
+        <button class="btn btn-sm nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav class="main-nav" id="main-nav" aria-label="Main">
+          <ul>
+          <li><a href="index.html" data-page="index"><span data-icon="grass" data-size="18"></span>Dashboard</a></li>
+          <li><a href="quests.html" data-page="quests"><span data-icon="scroll" data-size="18"></span>Quests</a></li>
+          <li><a href="character.html" data-page="character"><span data-icon="shirt" data-size="18"></span>Wardrobe</a></li>
+          <li><a href="achievements.html" data-page="achievements"><span data-icon="trophy" data-size="18"></span>Achievements</a></li>
+          <li><a href="progress.html" data-page="progress"><span data-icon="chart" data-size="18"></span>Progress</a></li>
+          <li><a href="settings.html" data-page="settings"><span data-icon="gear" data-size="18"></span>Settings</a></li>
+          <li><a href="guide.html" data-page="guide"><span data-icon="question" data-size="18"></span>Guide</a></li>
+          </ul>
+        </nav>
+        <div class="hud" aria-label="Player status">
+          <a href="character.html" title="Open wardrobe"><canvas class="hud-avatar" id="hud-avatar" width="8" height="8" aria-label="Your character"></canvas></a>
+          <div class="hud-info">
+            <div class="hud-row"><span id="hud-name">Adventurer</span><span>LV <span class="hud-lv" id="hud-level">1</span></span></div>
+            <div class="xpbar" id="hud-xp" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="xpbar-fill" id="hud-xp-fill"></div></div>
+            <div class="hud-row"><span class="xpbar-text" id="hud-xp-text">0 / 70 XP</span><span class="hud-streak" title="Day streak"><span data-icon="fire" data-size="14"></span><span id="hud-streak">0</span></span></div>
+          </div>
+          <button class="hud-btn" id="btn-sound" type="button" aria-label="Toggle sound effects"></button>
+          <button class="hud-btn" id="btn-music" type="button" aria-label="Toggle music"></button>
+        </div>
+      </div>
+    </div>
+    <div class="ground-strip" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="container page-head">
+      <h1 class="mc-text"><span data-icon="scroll" data-size="40"></span>My Quests</h1>
+      <p>Turn your to-dos into quests. Pick a category and a difficulty tier — tougher quests drop more XP.</p>
+    </section>
+
+    <div class="container grid-main section">
+      <form class="panel form-grid reveal" id="quest-form" novalidate aria-labelledby="form-title">
+        <h2 id="form-title"><span data-icon="plus" data-size="26"></span> Craft a quest</h2>
+        <div class="field" id="f-title">
+          <label for="q-title">Quest title *</label>
+          <input type="text" id="q-title" name="title" maxlength="60" placeholder="e.g. Review lecture notes" autocomplete="off" required aria-describedby="e-title">
+          <span class="error-msg" id="e-title" role="alert"></span>
+        </div>
+        <fieldset class="field" id="f-category">
+          <legend>Category *</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="category" value="study" checked><span><span data-icon="book" data-size="24"></span>Study<small></small></span></label><label class="choice"><input type="radio" name="category" value="health"><span><span data-icon="apple" data-size="24"></span>Health<small></small></span></label><label class="choice"><input type="radio" name="category" value="personal"><span><span data-icon="house" data-size="24"></span>Personal<small></small></span></label><label class="choice"><input type="radio" name="category" value="work"><span><span data-icon="pickaxe" data-size="24"></span>Work<small></small></span></label><label class="choice"><input type="radio" name="category" value="creative"><span><span data-icon="note" data-size="24"></span>Creative<small></small></span></label><label class="choice"><input type="radio" name="category" value="social"><span><span data-icon="bubble" data-size="24"></span>Social<small></small></span></label>
+          </div>
+          <span class="error-msg" id="e-category" role="alert"></span>
+        </fieldset>
+        <fieldset class="field" id="f-difficulty">
+          <legend>Difficulty *</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="difficulty" value="easy"><span><i class="dot" style="background:#b5834a"></i>Wooden<small>Easy · 10 XP</small></span></label><label class="choice"><input type="radio" name="difficulty" value="medium" checked><span><i class="dot" style="background:#9a9a9a"></i>Stone<small>Medium · 25 XP</small></span></label><label class="choice"><input type="radio" name="difficulty" value="hard"><span><i class="dot" style="background:#e3e3e3"></i>Iron<small>Hard · 50 XP</small></span></label><label class="choice"><input type="radio" name="difficulty" value="epic"><span><i class="dot" style="background:#55e6e0"></i>Diamond<small>Epic · 100 XP</small></span></label>
+          </div>
+          <span class="error-msg" id="e-difficulty" role="alert"></span>
+        </fieldset>
+        <div class="field-row">
+          <div class="field" id="f-due">
+            <label for="q-due">Date</label>
+            <input type="date" id="q-due" name="due" aria-describedby="e-due">
+            <span class="error-msg" id="e-due" role="alert"></span>
+          </div>
+          <div class="field" id="f-time">
+            <label for="q-time">Do it by</label>
+            <input type="time" id="q-time" name="time" aria-describedby="e-time">
+            <span class="error-msg" id="e-time" role="alert"></span>
+          </div>
+        </div>
+        <p class="hint" style="margin:-8px 0 0;font-size:15px;color:#555">Optional. Finish on time for full XP. After the deadline you lose 10% XP for every hour you're late (you always keep at least 30%).</p>
+        <div class="field" id="f-notes">
+          <label for="q-notes">Notes <span class="hint">(optional)</span></label>
+          <textarea id="q-notes" name="notes" maxlength="140" rows="2" placeholder="Any details for future you…"></textarea>
+          <span class="char-count" id="notes-count">0 / 140</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-green" type="submit"><span data-icon="check" data-size="18"></span> Add quest</button>
+          <button class="btn" type="reset">Clear</button>
+        </div>
+      </form>
+
+      <section class="panel reveal" aria-labelledby="list-title">
+        <div class="panel-head">
+          <h2 id="list-title"><span data-icon="chest" data-size="26"></span> Quest log</h2>
+          <span class="tag" id="quest-count">0 quests</span>
+        </div>
+        <div class="toolbar">
+          <label class="sr-only" for="q-search">Search quests</label>
+          <input class="input" type="search" id="q-search" placeholder="Search quests…">
+          <div class="seg" role="group" aria-label="Show">
+            <button type="button" data-filter="active" aria-pressed="true">Active</button>
+            <button type="button" data-filter="done" aria-pressed="false">Done</button>
+            <button type="button" data-filter="all" aria-pressed="false">All</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <label class="sr-only" for="q-cat">Filter by category</label>
+          <select class="input" id="q-cat">
+            <option value="">All categories</option>
+            <option value="study">Study</option><option value="health">Health</option><option value="personal">Personal</option><option value="work">Work</option><option value="creative">Creative</option><option value="social">Social</option>
+          </select>
+          <label class="sr-only" for="q-sort">Sort quests</label>
+          <select class="input" id="q-sort">
+            <option value="new">Newest first</option>
+            <option value="xp">Most XP first</option>
+            <option value="due">Deadline (soonest)</option>
+            <option value="az">A → Z</option>
+          </select>
+        </div>
+        <ul class="quest-list" id="quest-list" aria-live="polite"></ul>
+        <div class="btn-row" style="margin-top:16px;justify-content:space-between;align-items:center">
+          <span class="muted" id="list-summary"></span>
+          <button class="btn btn-sm btn-danger" type="button" id="clear-done">Clear completed</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> LifeQuest · Web Programming project, University of Sharjah</p>
+      <p class="credits">Made by <b>Ammar Alyammahi</b> &amp; <b>Mohammed Safwan</b></p>
+      <p><small>Fan-made voxel style. Not affiliated with any game studio.</small></p>
+    </div>
+  </footer>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Sound effects & soundtrack (original, generated for this project) -->
+  <audio id="sfx-click" src="assets/audio/click.mp3" preload="auto"></audio>
+  <audio id="sfx-xp" src="assets/audio/xp.mp3" preload="auto"></audio>
+  <audio id="sfx-levelup" src="assets/audio/levelup.mp3" preload="auto"></audio>
+  <audio id="sfx-achievement" src="assets/audio/achievement.mp3" preload="auto"></audio>
+  <audio id="sfx-unlock" src="assets/audio/unlock.mp3" preload="auto"></audio>
+  <audio id="sfx-error" src="assets/audio/error.mp3" preload="auto"></audio>
+  <audio id="sfx-delete" src="assets/audio/delete.mp3" preload="auto"></audio>
+  <audio id="sfx-ambient" src="assets/audio/ambient.mp3" preload="none" loop></audio>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/quests.js"></script>
+</body>
+</html>
